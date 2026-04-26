@@ -1,0 +1,38 @@
+/* React Flow dark tweaks + node polish */
+.react-flow__renderer {
+  background: #0a0a0a;
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #e5e5e5 !important;
+  fill: currentColor;
+}
+.react-flow__controls-button:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.react-flow__minimap {
+  border-radius: 8px;
+}
+
+/* Hide the default selection box outline flicker on nodes */
+.react-flow__node {
+  outline: none !important;
+}
+
+/* Keep the React Flow handle hit-area easy to grab */
+.react-flow__handle {
+  transition: transform 120ms ease, background 120ms ease;
+}
+.react-flow__handle:hover {
+  transform: scale(1.4);
+}

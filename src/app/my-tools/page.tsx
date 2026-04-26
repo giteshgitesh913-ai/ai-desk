@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Layers } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/lib/auth/actions";
 import { getSavedTools } from "@/lib/data/saved-tools";
@@ -39,14 +41,23 @@ export default async function MyToolsPage() {
           </p>
         </div>
 
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="inline-flex h-10 items-center justify-center rounded-full border border-black/15 bg-white px-5 text-sm font-medium text-black transition-colors hover:border-black"
+        <div className="flex items-center gap-2">
+          <Link
+            href="/my-tools/board"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-black px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
-            Sign out
-          </button>
-        </form>
+            <Layers className="h-4 w-4" />
+            Open blackboard
+          </Link>
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-black/15 bg-white px-5 text-sm font-medium text-black transition-colors hover:border-black"
+            >
+              Sign out
+            </button>
+          </form>
+        </div>
       </ScrollReveal>
 
       <SavedToolsList initial={saved} />
